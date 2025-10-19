@@ -1,0 +1,17 @@
+spring:
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      # 如果开启了密码再写；没开就删掉这行，否则会 AUTH 报错
+      password: wyk011304
+      database: 0
+
+      # 客户端与连接池（3.x 前缀在 data.redis 下）
+      client-type: lettuce           # 默认就是 lettuce，可省略
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: 1000ms           # Duration，1000ms/1s 都可以
